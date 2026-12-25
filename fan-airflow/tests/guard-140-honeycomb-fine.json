@@ -1,0 +1,14 @@
+{
+  "entry": "guard",
+  "params": {
+    "fan": "140",
+    "pattern": "honeycomb",
+    "gap": 5.0,
+    "bar_width": 1.2
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

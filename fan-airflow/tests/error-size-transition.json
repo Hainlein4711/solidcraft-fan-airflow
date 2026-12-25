@@ -1,0 +1,10 @@
+{
+  "entry": "size-adapter",
+  "params": {
+    "transition_length": 3.0
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "at least 5 mm"
+  }
+}

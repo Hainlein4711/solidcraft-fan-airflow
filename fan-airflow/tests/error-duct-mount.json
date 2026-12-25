@@ -1,0 +1,11 @@
+{
+  "entry": "duct-adapter",
+  "params": {
+    "duct": "150",
+    "mount": "through"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Fan screws: the duct covers"
+  }
+}

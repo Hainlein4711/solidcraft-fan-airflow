@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Filter frame</title>
+  <path d="M8 12 L56 12 L56 20 L8 20 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 27 L50 27 L50 36 L14 36 Z" fill="#f1d2af" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8 43 L14 43 L14 47 L50 47 L50 43 L56 43 L56 55 L8 55 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M20 30 L24 33 L28 30 L32 33 L36 30 L40 33 L44 30" fill="none" stroke="#c06f00" stroke-width="2" stroke-linejoin="round"/>
+</svg>

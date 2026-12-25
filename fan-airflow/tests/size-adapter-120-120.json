@@ -1,0 +1,12 @@
+{
+  "entry": "size-adapter",
+  "params": {
+    "fan_b": "120",
+    "transition_length": 20.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "entry": "duct-adapter",
+  "params": {
+    "duct": "150"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 92702.6
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "entry": "guard",
+  "params": {
+    "fan": "40",
+    "gap": 12.0
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Largest gap: must be at most"
+  }
+}

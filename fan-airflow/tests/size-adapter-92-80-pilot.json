@@ -1,0 +1,12 @@
+{
+  "entry": "size-adapter",
+  "params": {
+    "fan_a": "92",
+    "mount": "pilot"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

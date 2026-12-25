@@ -1,0 +1,14 @@
+{
+  "entry": "filter-frame",
+  "params": {
+    "fan": "140",
+    "mat_thickness": 20.0,
+    "plate": 3.0,
+    "gap": 25.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 2
+    }
+  }
+}

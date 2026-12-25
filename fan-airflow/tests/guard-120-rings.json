@@ -1,0 +1,13 @@
+{
+  "entry": "guard",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 18060.6
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

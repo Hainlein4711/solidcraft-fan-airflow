@@ -1,0 +1,12 @@
+{
+  "entry": "duct-adapter",
+  "params": {
+    "duct": "125",
+    "duct_fit": "inner"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "entry": "guard",
+  "params": {
+    "fan": "92",
+    "pattern": "slots",
+    "gap": 6.0,
+    "cross_bars": "2",
+    "countersink": false
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 12437.24
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

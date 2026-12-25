@@ -1,0 +1,184 @@
+#![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
+
+mod common;
+mod duct_adapter;
+mod fans;
+mod filter_frame;
+mod grid;
+mod guard;
+mod host;
+mod size_adapter;
+
+#[cfg(target_arch = "wasm32")]
+mod component {
+    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+
+    use craft::plugin::types::{FieldFailure, PluginError};
+    use exports::craft::plugin::entry::Guest;
+    use serde_json::{Value, json};
+
+    use crate::common::{self, PlanError, Step};
+    use crate::{duct_adapter, filter_frame, guard, host, size_adapter};
+
+    /// The host's commands, with a free name for every new named body.
+    mod commands {
+        use std::cell::RefCell;
+
+        use super::craft::plugin::commands;
+        use super::{PluginError, Value, json};
+        use crate::host;
+
+        thread_local! {
+            /// This run's last `inspect.measure` reply: the names the design has.
+            static MEASURED: RefCell<Option<String>> = const { RefCell::new(None) };
+        }
+
+        /// Forgets the last run's design.
+        pub fn start() {
+            MEASURED.set(None);
+        }
+
+        pub fn run(command: &str, args: &str) -> Result<String, PluginError> {
+            if command == "inspect.measure" {
+                let reply = commands::run(command, args)?;
+                MEASURED.set(Some(reply.clone()));
+                return Ok(reply);
+            }
+            if !args.contains("\"body_name\"") {
+                return commands::run(command, args);
+            }
+            let mut call: Value = super::parse(args)?;
+            if MEASURED.with_borrow(Option::is_none) {
+                run("inspect.measure", "{}")?;
+            }
+            if let Some(wanted) = call["body_name"].as_str() {
+                let name = MEASURED.with_borrow(|reply| {
+                    host::free_name(wanted, reply.as_deref().unwrap_or_default())
+                });
+                call["body_name"] = json!(name);
+            }
+            commands::run(command, &call.to_string())
+        }
+    }
+
+    struct Plugin;
+
+    impl Guest for Plugin {
+        fn execute(entry: String, params: String) -> Result<String, PluginError> {
+            commands::start();
+            let params: Value =
+                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
+            let result = match entry.as_str() {
+                "guard" => run_guard(&params),
+                "filter-frame" => run_filter_frame(&params),
+                "duct-adapter" => run_duct_adapter(&params),
+                "size-adapter" => run_size_adapter(&params),
+                other => Err(invalid("entry", format!("unknown entry: {other}"))),
+            };
+            if result.is_ok() {
+                let _ = commands::run("view.fit", "{}");
+            }
+            result.map_err(|e| name_field(&entry, e))
+        }
+    }
+
+    /// The X position where a new part starts: to the right of everything in the design.
+    fn origin() -> Result<f64, PluginError> {
+        Ok(common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?))
+    }
+
+    fn run_guard(params: &Value) -> Result<String, PluginError> {
+        let r = guard::request(params).map_err(from_plan)?;
+        let names = run_steps(&guard::steps(&r, origin()?), &[guard::BODY])?;
+        Ok(guard::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_filter_frame(params: &Value) -> Result<String, PluginError> {
+        let r = filter_frame::request(params).map_err(from_plan)?;
+        let names = run_steps(
+            &filter_frame::steps(&r, origin()?),
+            &[filter_frame::TRAY, filter_frame::LID],
+        )?;
+        Ok(filter_frame::reply(&r, &names).to_string())
+    }
+
+    fn run_duct_adapter(params: &Value) -> Result<String, PluginError> {
+        let r = duct_adapter::request(params).map_err(from_plan)?;
+        let names = run_steps(&duct_adapter::steps(&r, origin()?), &[duct_adapter::BODY])?;
+        Ok(duct_adapter::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_size_adapter(params: &Value) -> Result<String, PluginError> {
+        let r = size_adapter::request(params).map_err(from_plan)?;
+        let names = run_steps(&size_adapter::steps(&r, origin()?), &[size_adapter::BODY])?;
+        Ok(size_adapter::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_steps(steps: &[Step], fallbacks: &[&str]) -> Result<Vec<String>, PluginError> {
+        let mut names: Vec<String> = fallbacks.iter().map(|s| (*s).to_string()).collect();
+        let mut sketches: Vec<Value> = Vec::new();
+        for step in steps {
+            let mut call = step.params.clone();
+            common::resolve_sketch_refs(&mut call, &sketches).map_err(from_plan)?;
+            if !step.creates
+                && let Some(target) = names.get(step.part)
+            {
+                call["targets"] = json!([target]);
+            }
+            let reply = commands::run(step.command, &call.to_string())?;
+            if step.command == common::SKETCH_CREATE {
+                let id = common::sketch_id(&parse(&reply)?)
+                    .ok_or_else(|| invalid("reply", "sketch.create gave no sketch id"))?;
+                sketches.push(id);
+            }
+            if step.creates
+                && let Some(slot) = names.get_mut(step.part)
+            {
+                *slot = created(&reply, slot);
+            }
+        }
+        Ok(names)
+    }
+
+    fn created(reply: &str, fallback: &str) -> String {
+        serde_json::from_str::<Value>(reply)
+            .ok()
+            .and_then(|v| {
+                v.get("created_bodies")?
+                    .get(0)?
+                    .as_str()
+                    .map(str::to_string)
+            })
+            .unwrap_or_else(|| fallback.to_string())
+    }
+
+    fn parse(text: &str) -> Result<Value, PluginError> {
+        serde_json::from_str(text).map_err(|e| invalid("reply", e.to_string()))
+    }
+
+    fn from_plan(e: PlanError) -> PluginError {
+        match e {
+            PlanError::Field { field, reason } => invalid(field, reason),
+        }
+    }
+
+    /// The error with its field's dialog title in the text.
+    fn name_field(entry: &str, error: PluginError) -> PluginError {
+        match error {
+            PluginError::InvalidInput(FieldFailure { field, reason }) => {
+                let reason = host::explain(entry, &field, &reason);
+                PluginError::InvalidInput(FieldFailure { field, reason })
+            }
+            other => other,
+        }
+    }
+
+    fn invalid(field: &str, reason: impl Into<String>) -> PluginError {
+        PluginError::InvalidInput(FieldFailure {
+            field: field.into(),
+            reason: reason.into(),
+        })
+    }
+
+    export!(Plugin);
+}

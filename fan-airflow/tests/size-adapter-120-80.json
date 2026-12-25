@@ -1,0 +1,13 @@
+{
+  "entry": "size-adapter",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 134593.9
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

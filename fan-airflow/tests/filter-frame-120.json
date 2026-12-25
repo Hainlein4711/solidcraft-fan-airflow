@@ -1,0 +1,13 @@
+{
+  "entry": "filter-frame",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 2,
+      "total": {
+        "volume_mm3": 46135.5
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

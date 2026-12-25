@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "fan-airflow",
+  "name": "Fan & Airflow",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.68.0",
+  "summary": "Printable parts for 40 to 140 mm fans: guards, clamped filter frames, fan-to-duct adapters and adapters between two fan sizes.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": [
+    "fan",
+    "fan-guard",
+    "fan-grill",
+    "filter",
+    "duct",
+    "airflow",
+    "ventilation",
+    "cooling",
+    "adapter",
+    "3d-printing"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "fan-airflow-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/guard-rings.png",
+      "role": "image"
+    },
+    {
+      "path": "images/guard-honeycomb.png",
+      "role": "image"
+    },
+    {
+      "path": "images/guard-slots.png",
+      "role": "image"
+    },
+    {
+      "path": "images/filter-frame.png",
+      "role": "image"
+    },
+    {
+      "path": "images/duct-adapter.png",
+      "role": "image"
+    },
+    {
+      "path": "images/size-adapter.png",
+      "role": "image"
+    }
+  ]
+}
