@@ -9,6 +9,7 @@
   ],
   "runtime": {
     "module": "fan-airflow.wasm",
+    "limits": { "fuel": 2000000000, "memory_mib": 64, "deadline_ms": 5000 },
     "commands": [
       "inspect.measure",
       "solid.box",
