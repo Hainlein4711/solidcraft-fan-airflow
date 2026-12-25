@@ -990,7 +990,7 @@
             },
             "slot_width": {
               "type": "number",
-              "title": "Slot width",
+              "title": "Air slot width",
               "default": 100.0,
               "minimum": 10.0,
               "maximum": 300.0,
@@ -999,7 +999,7 @@
             },
             "slot_height": {
               "type": "number",
-              "title": "Slot height",
+              "title": "Air slot height",
               "default": 12.0,
               "minimum": 3.0,
               "maximum": 100.0,
@@ -1072,7 +1072,7 @@
             },
             "socket_depth": {
               "type": "number",
-              "title": "Socket depth",
+              "title": "Insertion depth",
               "default": 10.0,
               "minimum": 3.0,
               "maximum": 60.0,
@@ -1089,7 +1089,7 @@
                 },
                 {
                   "const": "slot",
-                  "title": "Slot"
+                  "title": "Slot opening"
                 }
               ],
               "x-solidcraft-section": "Other end"
@@ -1139,7 +1139,7 @@
             },
             "slot_width": {
               "type": "number",
-              "title": "Slot width",
+              "title": "Air slot width",
               "default": 60.0,
               "minimum": 5.0,
               "maximum": 300.0,
@@ -1151,7 +1151,7 @@
             },
             "slot_height": {
               "type": "number",
-              "title": "Slot height",
+              "title": "Air slot height",
               "default": 5.0,
               "minimum": 2.0,
               "maximum": 100.0,
