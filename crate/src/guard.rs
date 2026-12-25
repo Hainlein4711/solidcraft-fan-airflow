@@ -3,13 +3,16 @@
 use serde_json::{Value, json};
 
 use crate::common::{
-    NO_BODY, PlanError, Step, boolean, choice, circle, extrude_step, field, number, round,
+    PlanError, Step, boolean, choice, circle, extrude_step, field, number, round,
     rounded_square, sketch_ref, sketch_steps,
 };
 use crate::fans::{Fan, fan_param, through_holes};
 use crate::grid::{self, Along, bar};
 
 pub const BODY: &str = "Fan guard";
+
+/// More honeycomb cells than this take SolidCraft too long to cut (450 cells: under 20 s).
+const MAX_CELLS: f64 = 450.0;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Request {
@@ -42,6 +45,18 @@ pub fn request(params: &Value) -> Result<Request, PlanError> {
             "gap",
             format!("must be at most {most} mm for this fan and bar width"),
         ));
+    }
+    if pattern == "honeycomb" {
+        // Hexagons fill the opening with one cell per pitch² × sin 60°.
+        let area = std::f64::consts::PI * fan.opening().powi(2) / 4.0;
+        let pitch = (area / (MAX_CELLS * 60f64.to_radians().sin())).sqrt();
+        let least = ((pitch - bar_width) * 10.0 - 1e-6).ceil() / 10.0;
+        if gap < least {
+            return Err(field(
+                "gap",
+                format!("must be at least {least} mm for a honeycomb on this fan"),
+            ));
+        }
     }
     Ok(Request {
         fan,
@@ -95,6 +110,8 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
     }
     let mut out = sketch_steps(0.0, outline);
     out.push(extrude_step(0, 0, t, Some(BODY)));
+    // Before the pattern: cutting into a plate with hundreds of cells takes much longer.
+    out.extend(through_holes(0, f, c, 0.0, t, r.countersink));
     match r.pattern.as_str() {
         "rings" => {
             for along in [Along::X, Along::Y] {
@@ -131,8 +148,6 @@ pub fn steps(r: &Request, origin_x: f64) -> Vec<Step> {
             });
         }
     }
-    debug_assert!(out.iter().all(|s| s.part == 0 || s.part == NO_BODY));
-    out.extend(through_holes(0, f, c, 0.0, t, r.countersink));
     out
 }
 
@@ -178,6 +193,14 @@ mod tests {
     fn a_gap_too_wide_for_the_fan_is_refused() {
         let e = request(&json!({"fan": "40", "gap": 12.0})).unwrap_err();
         assert!(matches!(e, PlanError::Field { field: "gap", .. }));
+    }
+
+    #[test]
+    fn a_honeycomb_with_too_many_cells_is_refused() {
+        let ask = |gap: f64| request(&json!({"fan": "140", "pattern": "honeycomb", "gap": gap}));
+        assert!(matches!(ask(4.1), Err(PlanError::Field { field: "gap", .. })));
+        assert!(ask(4.2).is_ok());
+        assert!(request(&json!({"fan": "140", "pattern": "slots", "gap": 3.0})).is_ok());
     }
 
     #[test]

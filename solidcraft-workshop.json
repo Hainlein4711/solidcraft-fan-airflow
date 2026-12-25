@@ -36,6 +36,14 @@
       "role": "image"
     },
     {
+      "path": "images/guard-honeycomb.png",
+      "role": "image"
+    },
+    {
+      "path": "images/guard-slots.png",
+      "role": "image"
+    },
+    {
       "path": "images/filter-frame.png",
       "role": "image"
     },

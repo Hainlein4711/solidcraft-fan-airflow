@@ -1,0 +1,12 @@
+{
+  "entry": "guard",
+  "params": {
+    "fan": "140",
+    "pattern": "honeycomb",
+    "gap": 3.0
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "Largest gap: must be at least"
+  }
+}

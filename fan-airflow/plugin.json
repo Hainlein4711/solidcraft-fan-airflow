@@ -556,8 +556,7 @@
           "x-solidcraft-sections": "collapsible"
         }
       }
-    ],
-    "data_format": 1
+    ]
   },
   "updates": {
     "github": "Hainlein4711/solidcraft-fan-airflow"

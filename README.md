@@ -49,7 +49,7 @@ The hole pattern is the one of the fans in [Reference Parts](https://workshop.so
 | `fan` | 120 mm | see above | Fan size. |
 | `countersink` | on | | 90° countersinks on the top face. |
 | `pattern` | `rings` | `rings`, `honeycomb`, `slots` | Pattern in the air opening. Rings are held by a cross. |
-| `gap` | 8 mm | 3–25 | Largest gap. Rings and slots divide the opening evenly, so the gap may come out a little smaller. For the honeycomb it is the width across flats. |
+| `gap` | 8 mm | 3–25 | Largest gap. Rings and slots divide the opening evenly, so the gap may come out a little smaller. For the honeycomb it is the width across flats, and large fans need at least about 4 mm because the number of cells is limited. |
 | `bar_width` | 2 mm | 1.2–6 | Width of the rings, bars or webs. |
 | `cross_bars` | 1 | 0–3 | Slots only: bars across the slots. |
 | `thickness` | 3 mm | 1.6–10 | Guard thickness. |
@@ -106,13 +106,13 @@ These are starting values. Check them against your inserts or screws, and choose
 
 ## Previews
 
-| Fan guard | Filter frame |
-|---|---|
-| ![Ring fan guard](images/guard-rings.png) | ![Filter frame tray and lid](images/filter-frame.png) |
+| Rings | Honeycomb | Slots |
+|---|---|---|
+| ![Ring fan guard](images/guard-rings.png) | ![Honeycomb fan guard](images/guard-honeycomb.png) | ![Slotted fan guard](images/guard-slots.png) |
 
-| Fan to duct adapter | Fan size adapter |
-|---|---|
-| ![120 mm fan to 100 mm duct](images/duct-adapter.png) | ![120 to 80 mm fan adapter](images/size-adapter.png) |
+| Filter frame | Fan to duct adapter | Fan size adapter |
+|---|---|---|
+| ![Filter frame tray and lid](images/filter-frame.png) | ![120 mm fan to 100 mm duct](images/duct-adapter.png) | ![120 to 80 mm fan adapter](images/size-adapter.png) |
 
 ## Works well with
 
