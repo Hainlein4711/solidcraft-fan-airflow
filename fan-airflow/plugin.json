@@ -1,9 +1,9 @@
 {
   "id": "fan-airflow",
   "name": "Fan & Airflow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "min_host_version": "0.68.0",
-  "description": "Printable parts for 40 to 140 mm axial fans: guards with rings, honeycomb or slots, clamped filter frames, adapters to round ducts, and adapters between two fan sizes.",
+  "description": "Parts for 40 to 140 mm fans and blowers: cutouts with a grille in existing walls, guards, louvre hoods, filter frames, slot nozzles, and adapters to ducts, blowers and other fan sizes.",
   "capabilities": [
     "commands@0.2"
   ],
@@ -21,21 +21,238 @@
       "sketch.rectangle.rounded",
       "sketch.circle.center",
       "sketch.finish",
-      "view.fit"
+      "view.fit",
+      "model.faces",
+      "inspect.classify_points",
+      "solid.hole",
+      "sketch.rectangle.two_point",
+      "sketch.line"
     ],
     "ribbon_groups": [
       {
         "label": "Fan & Airflow",
         "entries": [
+          "cutout",
           "guard",
           "filter-frame",
           "duct-adapter",
-          "size-adapter"
+          "size-adapter",
+          "louvre-hood",
+          "slot-nozzle",
+          "blower-adapter"
         ],
         "icon": "icons/fan-airflow.svg"
       }
     ],
     "entries": [
+      {
+        "name": "cutout",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Fan Cutout",
+          "x-solidcraft-field-order": "declared",
+          "required": [
+            "face"
+          ],
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Wall",
+              "description": "A point on a flat face of the wall, on its outside.",
+              "minItems": 1,
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              },
+              "x-solidcraft-section": "Wall"
+            },
+            "position": {
+              "type": "string",
+              "title": "Centre",
+              "default": "centre",
+              "oneOf": [
+                {
+                  "const": "centre",
+                  "title": "Middle of the face"
+                },
+                {
+                  "const": "point",
+                  "title": "Picked point"
+                }
+              ]
+            },
+            "offset_x": {
+              "type": "number",
+              "title": "Offset to the right",
+              "default": 0.0,
+              "minimum": -1000.0,
+              "maximum": 1000.0,
+              "unit": "mm"
+            },
+            "offset_y": {
+              "type": "number",
+              "title": "Offset upwards",
+              "default": 0.0,
+              "minimum": -1000.0,
+              "maximum": 1000.0,
+              "unit": "mm"
+            },
+            "rotation": {
+              "type": "number",
+              "title": "Rotation",
+              "default": 0.0,
+              "minimum": -180.0,
+              "maximum": 180.0,
+              "unit": "deg"
+            },
+            "fan": {
+              "type": "string",
+              "title": "Fan size",
+              "default": "120",
+              "oneOf": [
+                {
+                  "const": "40",
+                  "title": "40 mm"
+                },
+                {
+                  "const": "50",
+                  "title": "50 mm"
+                },
+                {
+                  "const": "60",
+                  "title": "60 mm"
+                },
+                {
+                  "const": "70",
+                  "title": "70 mm"
+                },
+                {
+                  "const": "80",
+                  "title": "80 mm"
+                },
+                {
+                  "const": "92",
+                  "title": "92 mm"
+                },
+                {
+                  "const": "120",
+                  "title": "120 mm"
+                },
+                {
+                  "const": "140",
+                  "title": "140 mm"
+                }
+              ],
+              "x-solidcraft-section": "Fan",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fan-airflow#fan-cutout"
+            },
+            "screw_holes": {
+              "type": "boolean",
+              "title": "Screw holes",
+              "default": true
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink the screw holes",
+              "default": false,
+              "x-solidcraft-visible-when": {
+                "field": "screw_holes",
+                "eq": true
+              }
+            },
+            "pattern": {
+              "type": "string",
+              "title": "Grille",
+              "default": "none",
+              "oneOf": [
+                {
+                  "const": "none",
+                  "title": "None"
+                },
+                {
+                  "const": "rings",
+                  "title": "Rings"
+                },
+                {
+                  "const": "honeycomb",
+                  "title": "Honeycomb"
+                },
+                {
+                  "const": "slots",
+                  "title": "Slots"
+                }
+              ],
+              "x-solidcraft-section": "Grille"
+            },
+            "gap": {
+              "type": "number",
+              "title": "Largest gap",
+              "default": 8.0,
+              "minimum": 3.0,
+              "maximum": 25.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "pattern",
+                "in": [
+                  "rings",
+                  "honeycomb",
+                  "slots"
+                ]
+              }
+            },
+            "bar_width": {
+              "type": "number",
+              "title": "Bar width",
+              "default": 2.0,
+              "minimum": 1.2,
+              "maximum": 6.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "pattern",
+                "in": [
+                  "rings",
+                  "honeycomb",
+                  "slots"
+                ]
+              }
+            },
+            "cross_bars": {
+              "type": "string",
+              "title": "Cross bars",
+              "default": "1",
+              "oneOf": [
+                {
+                  "const": "0",
+                  "title": "None"
+                },
+                {
+                  "const": "1",
+                  "title": "1"
+                },
+                {
+                  "const": "2",
+                  "title": "2"
+                },
+                {
+                  "const": "3",
+                  "title": "3"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "pattern",
+                "eq": "slots"
+              }
+            }
+          },
+          "x-solidcraft-submit-label": "Cut Fan Opening",
+          "x-solidcraft-icon": "icons/cutout.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
       {
         "name": "guard",
         "effect": "edit",
@@ -553,6 +770,425 @@
           },
           "x-solidcraft-submit-label": "Create Size Adapter",
           "x-solidcraft-icon": "icons/size-adapter.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "louvre-hood",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Louvre Hood",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "fan": {
+              "type": "string",
+              "title": "Fan size",
+              "default": "120",
+              "oneOf": [
+                {
+                  "const": "40",
+                  "title": "40 mm"
+                },
+                {
+                  "const": "50",
+                  "title": "50 mm"
+                },
+                {
+                  "const": "60",
+                  "title": "60 mm"
+                },
+                {
+                  "const": "70",
+                  "title": "70 mm"
+                },
+                {
+                  "const": "80",
+                  "title": "80 mm"
+                },
+                {
+                  "const": "92",
+                  "title": "92 mm"
+                },
+                {
+                  "const": "120",
+                  "title": "120 mm"
+                },
+                {
+                  "const": "140",
+                  "title": "140 mm"
+                }
+              ],
+              "x-solidcraft-section": "Fan",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fan-airflow#louvre-hood"
+            },
+            "mount": {
+              "type": "string",
+              "title": "Fan screws",
+              "default": "through",
+              "oneOf": [
+                {
+                  "const": "through",
+                  "title": "Through the hood"
+                },
+                {
+                  "const": "insert",
+                  "title": "Heat-set inserts"
+                },
+                {
+                  "const": "pilot",
+                  "title": "Pilot holes for self-tapping screws"
+                }
+              ]
+            },
+            "countersink": {
+              "type": "boolean",
+              "title": "Countersink the screw holes",
+              "default": true,
+              "x-solidcraft-visible-when": {
+                "field": "mount",
+                "eq": "through"
+              }
+            },
+            "depth": {
+              "type": "number",
+              "title": "Depth",
+              "default": 15.0,
+              "minimum": 6.0,
+              "maximum": 60.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Slats"
+            },
+            "gap": {
+              "type": "number",
+              "title": "Gap between slats",
+              "default": 8.0,
+              "minimum": 3.0,
+              "maximum": 25.0,
+              "unit": "mm"
+            },
+            "slat": {
+              "type": "number",
+              "title": "Slat thickness",
+              "default": 1.6,
+              "minimum": 1.2,
+              "maximum": 5.0,
+              "unit": "mm"
+            },
+            "angle": {
+              "type": "number",
+              "title": "Slat angle",
+              "default": 45.0,
+              "minimum": 20.0,
+              "maximum": 45.0,
+              "unit": "deg"
+            },
+            "ribs": {
+              "type": "string",
+              "title": "Ribs across the slats",
+              "default": "1",
+              "oneOf": [
+                {
+                  "const": "0",
+                  "title": "None"
+                },
+                {
+                  "const": "1",
+                  "title": "1"
+                },
+                {
+                  "const": "2",
+                  "title": "2"
+                }
+              ]
+            }
+          },
+          "x-solidcraft-submit-label": "Create Louvre Hood",
+          "x-solidcraft-icon": "icons/louvre-hood.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "slot-nozzle",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Fan to Slot Nozzle",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "fan": {
+              "type": "string",
+              "title": "Fan size",
+              "default": "120",
+              "oneOf": [
+                {
+                  "const": "40",
+                  "title": "40 mm"
+                },
+                {
+                  "const": "50",
+                  "title": "50 mm"
+                },
+                {
+                  "const": "60",
+                  "title": "60 mm"
+                },
+                {
+                  "const": "70",
+                  "title": "70 mm"
+                },
+                {
+                  "const": "80",
+                  "title": "80 mm"
+                },
+                {
+                  "const": "92",
+                  "title": "92 mm"
+                },
+                {
+                  "const": "120",
+                  "title": "120 mm"
+                },
+                {
+                  "const": "140",
+                  "title": "140 mm"
+                }
+              ],
+              "x-solidcraft-section": "Fan",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fan-airflow#fan-to-slot-nozzle"
+            },
+            "mount": {
+              "type": "string",
+              "title": "Fan screws",
+              "default": "auto",
+              "oneOf": [
+                {
+                  "const": "auto",
+                  "title": "Automatic"
+                },
+                {
+                  "const": "through",
+                  "title": "Through the plate"
+                },
+                {
+                  "const": "insert",
+                  "title": "Heat-set inserts"
+                },
+                {
+                  "const": "pilot",
+                  "title": "Pilot holes for self-tapping screws"
+                }
+              ]
+            },
+            "plate": {
+              "type": "number",
+              "title": "Plate thickness",
+              "default": 4.0,
+              "minimum": 2.0,
+              "maximum": 15.0,
+              "unit": "mm"
+            },
+            "slot_width": {
+              "type": "number",
+              "title": "Slot width",
+              "default": 100.0,
+              "minimum": 10.0,
+              "maximum": 300.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Slot"
+            },
+            "slot_height": {
+              "type": "number",
+              "title": "Slot height",
+              "default": 12.0,
+              "minimum": 3.0,
+              "maximum": 100.0,
+              "unit": "mm"
+            },
+            "lip_length": {
+              "type": "number",
+              "title": "Straight end",
+              "default": 10.0,
+              "minimum": 2.0,
+              "maximum": 100.0,
+              "unit": "mm"
+            },
+            "transition_length": {
+              "type": "number",
+              "title": "Transition length (0 = automatic)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 200.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Transition & wall"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.4,
+              "minimum": 1.2,
+              "maximum": 5.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Slot Nozzle",
+          "x-solidcraft-icon": "icons/slot-nozzle.svg",
+          "x-solidcraft-sections": "collapsible"
+        }
+      },
+      {
+        "name": "blower-adapter",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Blower Adapter",
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "outlet_width": {
+              "type": "number",
+              "title": "Outlet width (outside)",
+              "default": 20.0,
+              "minimum": 5.0,
+              "maximum": 200.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Blower",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-fan-airflow#blower-adapter"
+            },
+            "outlet_height": {
+              "type": "number",
+              "title": "Outlet height (outside)",
+              "default": 15.0,
+              "minimum": 5.0,
+              "maximum": 200.0,
+              "unit": "mm"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Clearance at the outlet",
+              "default": 0.4,
+              "minimum": 0.0,
+              "maximum": 3.0,
+              "unit": "mm"
+            },
+            "socket_depth": {
+              "type": "number",
+              "title": "Socket depth",
+              "default": 10.0,
+              "minimum": 3.0,
+              "maximum": 60.0,
+              "unit": "mm"
+            },
+            "end": {
+              "type": "string",
+              "title": "Other end",
+              "default": "round",
+              "oneOf": [
+                {
+                  "const": "round",
+                  "title": "Round duct"
+                },
+                {
+                  "const": "slot",
+                  "title": "Slot"
+                }
+              ],
+              "x-solidcraft-section": "Other end"
+            },
+            "duct_diameter": {
+              "type": "number",
+              "title": "Duct diameter",
+              "default": 40.0,
+              "minimum": 10.0,
+              "maximum": 200.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "end",
+                "eq": "round"
+              }
+            },
+            "duct_fit": {
+              "type": "string",
+              "title": "Duct fit",
+              "default": "outer",
+              "oneOf": [
+                {
+                  "const": "outer",
+                  "title": "Outer (duct slides over the adapter)"
+                },
+                {
+                  "const": "inner",
+                  "title": "Inner (duct slides into the adapter)"
+                }
+              ],
+              "x-solidcraft-visible-when": {
+                "field": "end",
+                "eq": "round"
+              }
+            },
+            "duct_clearance": {
+              "type": "number",
+              "title": "Clearance at the duct",
+              "default": 0.4,
+              "minimum": 0.0,
+              "maximum": 3.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "end",
+                "eq": "round"
+              }
+            },
+            "slot_width": {
+              "type": "number",
+              "title": "Slot width",
+              "default": 60.0,
+              "minimum": 5.0,
+              "maximum": 300.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "end",
+                "eq": "slot"
+              }
+            },
+            "slot_height": {
+              "type": "number",
+              "title": "Slot height",
+              "default": 5.0,
+              "minimum": 2.0,
+              "maximum": 100.0,
+              "unit": "mm",
+              "x-solidcraft-visible-when": {
+                "field": "end",
+                "eq": "slot"
+              }
+            },
+            "end_length": {
+              "type": "number",
+              "title": "Straight end",
+              "default": 15.0,
+              "minimum": 2.0,
+              "maximum": 120.0,
+              "unit": "mm"
+            },
+            "transition_length": {
+              "type": "number",
+              "title": "Transition length (0 = automatic)",
+              "default": 0.0,
+              "minimum": 0.0,
+              "maximum": 200.0,
+              "unit": "mm",
+              "x-solidcraft-section": "Transition & wall"
+            },
+            "wall": {
+              "type": "number",
+              "title": "Wall thickness",
+              "default": 2.0,
+              "minimum": 1.2,
+              "maximum": 5.0,
+              "unit": "mm"
+            }
+          },
+          "x-solidcraft-submit-label": "Create Blower Adapter",
+          "x-solidcraft-icon": "icons/blower-adapter.svg",
           "x-solidcraft-sections": "collapsible"
         }
       }

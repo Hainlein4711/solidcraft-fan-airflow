@@ -27,6 +27,14 @@ pub enum Along {
     Y,
 }
 
+/// Half the length of a bar at `at` from the opening's centre.
+pub fn half_length(opening: f64, at: f64, width: f64) -> f64 {
+    let r = opening / 2.0;
+    // The bar's edge nearer to the centre has the longer chord.
+    let near = (at.abs() - width / 2.0).max(0.0);
+    (r * r - near * near).max(0.0).sqrt() + EMBED
+}
+
 /// A bar at `at` from the opening's centre `c`, from `z` up to `z + height`.
 pub fn bar(
     part: usize,
@@ -37,10 +45,7 @@ pub fn bar(
     (z, height): (f64, f64),
     along: Along,
 ) -> Step {
-    let r = opening / 2.0;
-    // The bar's edge nearer to the centre has the longer chord.
-    let near = (at.abs() - width / 2.0).max(0.0);
-    let half = (r * r - near * near).max(0.0).sqrt() + EMBED;
+    let half = half_length(opening, at, width);
     let (x, y, dx, dy) = match along {
         Along::X => (-half, at - width / 2.0, 2.0 * half, width),
         Along::Y => (at - width / 2.0, -half, width, 2.0 * half),

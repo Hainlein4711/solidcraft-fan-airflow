@@ -1,0 +1,30 @@
+{
+  "entry": "cutout",
+  "design": "slope.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Panel",
+        "index": 0,
+        "point": [
+          66.62231915069053,
+          65.37768084930946,
+          63.27660817715597
+        ]
+      }
+    ],
+    "fan": "40",
+    "offset_x": 15,
+    "offset_y": -10
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 53383.23
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

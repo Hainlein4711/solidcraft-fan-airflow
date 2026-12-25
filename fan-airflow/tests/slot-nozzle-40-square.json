@@ -1,0 +1,14 @@
+{
+  "entry": "slot-nozzle",
+  "params": {
+    "fan": "40",
+    "slot_width": 30,
+    "slot_height": 30,
+    "transition_length": 25
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "entry": "blower-adapter",
+  "params": {
+    "end": "slot",
+    "slot_width": 12,
+    "slot_height": 2,
+    "transition_length": 20,
+    "wall": 1.2
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 3518.57
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

@@ -1,13 +1,18 @@
 #![cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
 
+mod blower_adapter;
 mod common;
+mod cutout;
 mod duct_adapter;
 mod fans;
 mod filter_frame;
 mod grid;
 mod guard;
 mod host;
+mod louvre;
+mod nozzle;
 mod size_adapter;
+mod slot_nozzle;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
@@ -18,7 +23,9 @@ mod component {
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
-    use crate::{duct_adapter, filter_frame, guard, host, size_adapter};
+    use crate::{
+        blower_adapter, cutout, duct_adapter, filter_frame, guard, host, louvre, size_adapter, slot_nozzle,
+    };
 
     /// The host's commands, with a free name for every new named body.
     mod commands {
@@ -69,13 +76,18 @@ mod component {
             let params: Value =
                 serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
             let result = match entry.as_str() {
+                "cutout" => run_cutout(&params),
                 "guard" => run_guard(&params),
                 "filter-frame" => run_filter_frame(&params),
                 "duct-adapter" => run_duct_adapter(&params),
                 "size-adapter" => run_size_adapter(&params),
+                "louvre-hood" => run_louvre(&params),
+                "slot-nozzle" => run_slot_nozzle(&params),
+                "blower-adapter" => run_blower_adapter(&params),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             };
-            if result.is_ok() {
+            // A cutout changes a part the user is looking at, so the view stays.
+            if result.is_ok() && entry != "cutout" {
                 let _ = commands::run("view.fit", "{}");
             }
             result.map_err(|e| name_field(&entry, e))
@@ -85,6 +97,20 @@ mod component {
     /// The X position where a new part starts: to the right of everything in the design.
     fn origin() -> Result<f64, PluginError> {
         Ok(common::origin_x(&parse(&commands::run("inspect.measure", "{}")?)?))
+    }
+
+    fn run_cutout(params: &Value) -> Result<String, PluginError> {
+        let ask = |command: &str, args: &Value| parse(&commands::run(command, &args.to_string())?);
+        let r = cutout::request(params).map_err(from_plan)?;
+        let faces = ask("model.faces", &json!({"body": r.body}))?;
+        let place = cutout::place(&r, &faces).map_err(from_plan)?;
+        let probed = ask("inspect.classify_points", &cutout::probe(&r, &place))?;
+        let wall = cutout::wall(&probed, &place, &faces).map_err(from_plan)?;
+        let around = ask("inspect.classify_points", &cutout::surroundings(&r, &place, &wall))?;
+        let behind = cutout::check_surroundings(&r, &around).map_err(from_plan)?;
+        let steps = cutout::steps(&r, &place, &wall).map_err(from_plan)?;
+        run_steps(&steps, &[&r.body])?;
+        Ok(cutout::reply(&r, &place, &wall, behind).to_string())
     }
 
     fn run_guard(params: &Value) -> Result<String, PluginError> {
@@ -112,6 +138,24 @@ mod component {
         let r = size_adapter::request(params).map_err(from_plan)?;
         let names = run_steps(&size_adapter::steps(&r, origin()?), &[size_adapter::BODY])?;
         Ok(size_adapter::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_louvre(params: &Value) -> Result<String, PluginError> {
+        let r = louvre::request(params).map_err(from_plan)?;
+        let names = run_steps(&louvre::steps(&r, origin()?), &[louvre::BODY])?;
+        Ok(louvre::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_slot_nozzle(params: &Value) -> Result<String, PluginError> {
+        let r = slot_nozzle::request(params).map_err(from_plan)?;
+        let names = run_steps(&slot_nozzle::steps(&r, origin()?), &[slot_nozzle::BODY])?;
+        Ok(slot_nozzle::reply(&r, &names[0]).to_string())
+    }
+
+    fn run_blower_adapter(params: &Value) -> Result<String, PluginError> {
+        let r = blower_adapter::request(params).map_err(from_plan)?;
+        let names = run_steps(&blower_adapter::steps(&r, origin()?), &[blower_adapter::BODY])?;
+        Ok(blower_adapter::reply(&r, &names[0]).to_string())
     }
 
     fn run_steps(steps: &[Step], fallbacks: &[&str]) -> Result<Vec<String>, PluginError> {

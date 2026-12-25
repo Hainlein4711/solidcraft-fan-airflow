@@ -1,0 +1,10 @@
+{
+  "entry": "slot-nozzle",
+  "params": {
+    "slot_width": 200,
+    "mount": "through"
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

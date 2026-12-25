@@ -1,0 +1,20 @@
+{
+  "entry": "louvre-hood",
+  "params": {
+    "fan": "80",
+    "depth": 20,
+    "gap": 10,
+    "slat": 2,
+    "ribs": "2",
+    "countersink": false
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 55644.46
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

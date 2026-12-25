@@ -1,0 +1,13 @@
+{
+  "entry": "louvre-hood",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 84425.14
+      }
+    },
+    "tolerance": 0.0001
+  }
+}
