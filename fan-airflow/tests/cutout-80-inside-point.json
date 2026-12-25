@@ -1,0 +1,31 @@
+{
+  "entry": "cutout",
+  "design": "case.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Case",
+        "index": 8,
+        "point": [
+          3,
+          60,
+          70
+        ]
+      }
+    ],
+    "fan": "80",
+    "position": "point",
+    "offset_x": 4,
+    "screw_holes": false
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 394618.62
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

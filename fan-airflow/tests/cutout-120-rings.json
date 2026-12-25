@@ -1,0 +1,29 @@
+{
+  "entry": "cutout",
+  "design": "case.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Case",
+        "index": 3,
+        "point": [
+          20,
+          0,
+          20
+        ]
+      }
+    ],
+    "pattern": "rings",
+    "countersink": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 383233.28
+      }
+    },
+    "tolerance": 0.0001
+  }
+}

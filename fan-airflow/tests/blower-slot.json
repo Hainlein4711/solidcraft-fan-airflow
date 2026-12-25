@@ -1,0 +1,15 @@
+{
+  "entry": "blower-adapter",
+  "params": {
+    "end": "slot"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 11537.17
+      }
+    },
+    "tolerance": 0.0005
+  }
+}

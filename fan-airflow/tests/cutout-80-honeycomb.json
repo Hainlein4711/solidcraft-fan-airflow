@@ -1,0 +1,27 @@
+{
+  "entry": "cutout",
+  "design": "case.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Case",
+        "index": 3,
+        "point": [
+          20,
+          0,
+          20
+        ]
+      }
+    ],
+    "fan": "80",
+    "pattern": "honeycomb",
+    "offset_x": -40,
+    "offset_y": 20
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

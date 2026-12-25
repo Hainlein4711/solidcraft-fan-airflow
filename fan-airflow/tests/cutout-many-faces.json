@@ -1,0 +1,25 @@
+{
+    "entry": "cutout",
+    "design": "case-many-faces.sc",
+    "params": {
+        "face": [
+            {
+                "type": "face",
+                "body": "Case",
+                "index": 1,
+                "point": [
+                    100,
+                    160,
+                    75
+                ]
+            }
+        ],
+        "fan": "80",
+        "pattern": "slots"
+    },
+    "expect": {
+        "model": {
+            "body_count": 1
+        }
+    }
+}

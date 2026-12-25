@@ -1,0 +1,22 @@
+{
+  "entry": "cutout",
+  "design": "case.sc",
+  "params": {
+    "face": [
+      {
+        "type": "face",
+        "body": "Case",
+        "index": 3,
+        "point": [
+          20,
+          0,
+          20
+        ]
+      }
+    ],
+    "offset_x": 45
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

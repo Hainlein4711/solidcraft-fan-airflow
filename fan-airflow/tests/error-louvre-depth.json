@@ -1,0 +1,10 @@
+{
+  "entry": "louvre-hood",
+  "params": {
+    "mount": "insert",
+    "depth": 8
+  },
+  "expect": {
+    "error": "invalid_input"
+  }
+}

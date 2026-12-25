@@ -1,0 +1,17 @@
+{
+  "entry": "louvre-hood",
+  "params": {
+    "fan": "40",
+    "depth": 12,
+    "angle": 30,
+    "gap": 4,
+    "slat": 1.2,
+    "ribs": "0",
+    "mount": "insert"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

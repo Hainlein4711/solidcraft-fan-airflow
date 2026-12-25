@@ -1,0 +1,15 @@
+{
+  "entry": "blower-adapter",
+  "params": {
+    "outlet_width": 50,
+    "outlet_height": 30,
+    "duct_diameter": 50,
+    "duct_fit": "inner",
+    "socket_depth": 15
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

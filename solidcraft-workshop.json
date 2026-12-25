@@ -3,32 +3,48 @@
   "id": "fan-airflow",
   "name": "Fan & Airflow",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Printable parts for 40 to 140 mm fans: guards, clamped filter frames, fan-to-duct adapters and adapters between two fan sizes.",
+  "summary": "Fan cutouts with a grille in your own walls, guards, louvre hoods, filter frames, slot nozzles, and adapters to ducts, blowers and other fan sizes.",
   "description": "README.md",
   "category": "tools",
   "tags": [
     "fan",
     "fan-guard",
     "fan-grill",
-    "filter",
+    "fan-cutout",
+    "louvre",
+    "blower",
     "duct",
-    "airflow",
     "ventilation",
     "cooling",
-    "adapter",
     "3d-printing"
   ],
   "permissions": [],
   "files": [
     {
-      "asset": "fan-airflow-0.1.0.zip",
+      "asset": "fan-airflow-0.2.0.zip",
       "role": "package"
     },
     {
       "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/cutout.png",
+      "role": "image"
+    },
+    {
+      "path": "images/louvre-hood.png",
+      "role": "image"
+    },
+    {
+      "path": "images/slot-nozzle.png",
+      "role": "image"
+    },
+    {
+      "path": "images/blower-adapter.png",
       "role": "image"
     },
     {

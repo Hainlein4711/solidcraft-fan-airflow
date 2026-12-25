@@ -6,7 +6,7 @@ use crate::common::{
     PlanError, Step, choice, circle, cone_step, cylinder_step, extrude_step, field, number, round,
     rounded_square, sketch_steps,
 };
-use crate::fans::{BlindHole, Fan, fan_param, through_holes};
+use crate::fans::{BlindHole, Fan, HEAD_ROOM, blind_note, fan_param, through_holes};
 
 pub const BODY: &str = "Fan duct adapter";
 
@@ -14,8 +14,6 @@ const OVERRUN: f64 = 1.0;
 /// Space between the cone's foot and the plate's sides, so that the two never touch.
 const FOOT_INSET: f64 = 0.3;
 const MIN_TRANSITION: f64 = 5.0;
-/// Room for a pan head and the screwdriver around a screw's axis.
-const HEAD_ROOM: f64 = 4.5;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Request {
@@ -161,17 +159,7 @@ pub fn reply(r: &Request, body: &str) -> Value {
             r.support_free_length()
         )
     }];
-    notes.push(match &r.blind {
-        None => "The screws go through the plate from the duct side.".to_string(),
-        Some(b) if b.kind == "insert" => format!(
-            "The screws come through the fan into {} heat-set inserts in the plate's underside.",
-            r.fan.screw()
-        ),
-        Some(_) => format!(
-            "The screws come through the fan and cut their own {} thread in the plate.",
-            r.fan.screw()
-        ),
-    });
+    notes.push(blind_note(&r.fan, r.blind.as_ref()));
     json!({
         "body": body,
         "fan": r.fan.size,

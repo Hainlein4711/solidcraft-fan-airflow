@@ -119,6 +119,24 @@ pub struct BlindHole {
     pub depth: f64,
 }
 
+/// Room for a pan head and the screwdriver around a screw's axis.
+pub const HEAD_ROOM: f64 = 4.5;
+
+/// How the screws hold, for a reply's notes; `None` is a plate with through holes.
+pub fn blind_note(fan: &Fan, blind: Option<&BlindHole>) -> String {
+    match blind {
+        None => "The screws go through the plate from the side away from the fan.".to_string(),
+        Some(b) if b.kind == "insert" => format!(
+            "The screws come through the fan into {} heat-set inserts in the underside.",
+            fan.screw()
+        ),
+        Some(_) => format!(
+            "The screws come through the fan and cut their own {} thread in the underside.",
+            fan.screw()
+        ),
+    }
+}
+
 /// Material left behind a blind hole.
 const FLOOR: f64 = 1.5;
 
