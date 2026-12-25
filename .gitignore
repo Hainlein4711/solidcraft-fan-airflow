@@ -1,0 +1,4 @@
+crate/target/
+fan-airflow/fan-airflow.wasm
+fan-airflow.zip
+out/

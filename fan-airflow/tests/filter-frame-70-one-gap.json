@@ -1,0 +1,13 @@
+{
+  "entry": "filter-frame",
+  "params": {
+    "fan": "70",
+    "gap": 40.0,
+    "countersink": false
+  },
+  "expect": {
+    "model": {
+      "body_count": 2
+    }
+  }
+}

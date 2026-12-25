@@ -1,0 +1,13 @@
+{
+  "entry": "duct-adapter",
+  "params": {
+    "fan": "40",
+    "duct": "custom",
+    "duct_diameter": 200.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "entry": "duct-adapter",
+  "params": {
+    "duct": "150"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

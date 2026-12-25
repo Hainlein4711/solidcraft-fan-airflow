@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Size adapter</title>
+  <path d="M6 46 L58 46 L58 56 L6 56 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 20 L45 20 L58 46 L6 46 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 10 L45 10 L45 20 L19 20 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12 51 L12 56 M52 51 L52 56 M23 10 L23 15 M41 10 L41 15" fill="none" stroke="#c06f00" stroke-width="3" stroke-linecap="round"/>
+</svg>

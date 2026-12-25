@@ -1,0 +1,9 @@
+{
+  "entry": "size-adapter",
+  "params": {},
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}

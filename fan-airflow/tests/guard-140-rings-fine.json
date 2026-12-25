@@ -1,0 +1,13 @@
+{
+  "entry": "guard",
+  "params": {
+    "fan": "140",
+    "gap": 4.0,
+    "bar_width": 1.6
+  },
+  "expect": {
+    "model": {
+      "body_count": 1
+    }
+  }
+}
