@@ -1,7 +1,7 @@
 {
   "id": "fan-airflow",
   "name": "Fan & Airflow",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "min_host_version": "0.68.0",
   "description": "Parts for 40 to 140 mm fans and blowers: cutouts with a grille in existing walls, guards, louvre hoods, filter frames, slot nozzles, and adapters to ducts, blowers and other fan sizes.",
   "capabilities": [
@@ -74,6 +74,7 @@
             "position": {
               "type": "string",
               "title": "Centre",
+              "description": "Where the middle of the fan goes: the middle of the picked face, or the point you clicked.",
               "default": "centre",
               "oneOf": [
                 {
@@ -89,6 +90,7 @@
             "offset_x": {
               "type": "number",
               "title": "Offset to the right",
+              "description": "Moves the cutout sideways from the chosen position. Negative values move it to the left.",
               "default": 0.0,
               "minimum": -1000.0,
               "maximum": 1000.0,
@@ -97,6 +99,7 @@
             "offset_y": {
               "type": "number",
               "title": "Offset upwards",
+              "description": "Moves the cutout up from the chosen position. Negative values move it down.",
               "default": 0.0,
               "minimum": -1000.0,
               "maximum": 1000.0,
@@ -105,6 +108,7 @@
             "rotation": {
               "type": "number",
               "title": "Rotation",
+              "description": "Turns the cutout and its screw holes on the face.",
               "default": 0.0,
               "minimum": -180.0,
               "maximum": 180.0,
@@ -113,6 +117,7 @@
             "fan": {
               "type": "string",
               "title": "Fan size",
+              "description": "The frame size of the fan. It sets the mounting holes and the size of the air opening.",
               "default": "120",
               "oneOf": [
                 {
@@ -154,11 +159,13 @@
             "screw_holes": {
               "type": "boolean",
               "title": "Screw holes",
+              "description": "Adds the four mounting holes around the opening.",
               "default": true
             },
             "countersink": {
               "type": "boolean",
               "title": "Countersink the screw holes",
+              "description": "Sinks the heads of flat-head screws into the surface.",
               "default": false,
               "x-solidcraft-visible-when": {
                 "field": "screw_holes",
@@ -168,6 +175,7 @@
             "pattern": {
               "type": "string",
               "title": "Grille",
+              "description": "Shape of the grille left in the opening. None cuts a plain round opening.",
               "default": "none",
               "oneOf": [
                 {
@@ -192,6 +200,7 @@
             "gap": {
               "type": "number",
               "title": "Largest gap",
+              "description": "Upper limit for the openings of the grille. Smaller gaps keep fingers and cables out but block more air. Honeycombs are measured across the flats.",
               "default": 8.0,
               "minimum": 3.0,
               "maximum": 25.0,
@@ -208,6 +217,7 @@
             "bar_width": {
               "type": "number",
               "title": "Bar width",
+              "description": "Thickness of the bars between the openings. Wider bars are stronger but block more air.",
               "default": 2.0,
               "minimum": 1.2,
               "maximum": 6.0,
@@ -224,6 +234,7 @@
             "cross_bars": {
               "type": "string",
               "title": "Cross bars",
+              "description": "Bars across the slots that keep the long bars from bending.",
               "default": "1",
               "oneOf": [
                 {
@@ -265,6 +276,7 @@
             "fan": {
               "type": "string",
               "title": "Fan size",
+              "description": "The frame size of the fan. It sets the mounting holes and the size of the air opening.",
               "default": "120",
               "oneOf": [
                 {
@@ -306,11 +318,13 @@
             "countersink": {
               "type": "boolean",
               "title": "Countersink the screw holes",
+              "description": "Sinks the heads of flat-head screws into the surface.",
               "default": true
             },
             "pattern": {
               "type": "string",
               "title": "Pattern",
+              "description": "Shape of the grille over the fan. Slots and honeycombs are cut as evenly as the opening allows.",
               "default": "rings",
               "oneOf": [
                 {
@@ -331,6 +345,7 @@
             "gap": {
               "type": "number",
               "title": "Largest gap",
+              "description": "Upper limit for the openings of the grille. Smaller gaps keep fingers and cables out but block more air. Honeycombs are measured across the flats.",
               "default": 8.0,
               "minimum": 3.0,
               "maximum": 25.0,
@@ -339,6 +354,7 @@
             "bar_width": {
               "type": "number",
               "title": "Bar width",
+              "description": "Thickness of the bars between the openings. Wider bars are stronger but block more air.",
               "default": 2.0,
               "minimum": 1.2,
               "maximum": 6.0,
@@ -347,6 +363,7 @@
             "cross_bars": {
               "type": "string",
               "title": "Cross bars",
+              "description": "Bars across the slots that keep the long bars from bending.",
               "default": "1",
               "oneOf": [
                 {
@@ -374,6 +391,7 @@
             "thickness": {
               "type": "number",
               "title": "Thickness",
+              "description": "Thickness of the whole guard. More makes it stiffer.",
               "default": 3.0,
               "minimum": 1.6,
               "maximum": 10.0,
@@ -396,6 +414,7 @@
             "fan": {
               "type": "string",
               "title": "Fan size",
+              "description": "The frame size of the fan. It sets the mounting holes and the size of the air opening.",
               "default": "120",
               "oneOf": [
                 {
@@ -437,11 +456,13 @@
             "countersink": {
               "type": "boolean",
               "title": "Countersink the screw holes",
+              "description": "Sinks the heads of flat-head screws into the surface.",
               "default": true
             },
             "mat_thickness": {
               "type": "number",
               "title": "Filter mat thickness",
+              "description": "Thickness of the filter mat before it is pressed in. The frame holds it at 80 % of this value.",
               "default": 5.0,
               "minimum": 2.0,
               "maximum": 25.0,
@@ -451,6 +472,7 @@
             "gap": {
               "type": "number",
               "title": "Largest gap of the support grid",
+              "description": "Upper limit for the openings of the grid that holds the filter mat. Use a smaller gap for soft mats.",
               "default": 15.0,
               "minimum": 5.0,
               "maximum": 40.0,
@@ -459,6 +481,7 @@
             "bar_width": {
               "type": "number",
               "title": "Bar width",
+              "description": "Thickness of the bars between the openings. Wider bars are stronger but block more air.",
               "default": 2.0,
               "minimum": 1.2,
               "maximum": 6.0,
@@ -467,6 +490,7 @@
             "plate": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the plate under the filter mat.",
               "default": 2.4,
               "minimum": 1.6,
               "maximum": 6.0,
@@ -489,6 +513,7 @@
             "fan": {
               "type": "string",
               "title": "Fan size",
+              "description": "The frame size of the fan. It sets the mounting holes and the size of the air opening.",
               "default": "120",
               "oneOf": [
                 {
@@ -530,6 +555,7 @@
             "mount": {
               "type": "string",
               "title": "Fan screws",
+              "description": "How the fan is fastened. Automatic takes screws through the plate where a screwdriver can reach them, otherwise heat-set inserts.",
               "default": "auto",
               "oneOf": [
                 {
@@ -553,6 +579,7 @@
             "hole_diameter": {
               "type": "number",
               "title": "Insert / pilot hole diameter (0 = automatic)",
+              "description": "Replaces the hole size for inserts or self-tapping screws. 0 uses the standard size, otherwise at least 2 mm.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 6.5,
@@ -561,6 +588,7 @@
             "plate": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the flat plate that lies against the fan.",
               "default": 4.0,
               "minimum": 2.0,
               "maximum": 15.0,
@@ -569,6 +597,7 @@
             "duct": {
               "type": "string",
               "title": "Duct",
+              "description": "Diameter of the duct. Choose Custom diameter for any other size.",
               "default": "100",
               "oneOf": [
                 {
@@ -593,6 +622,7 @@
             "duct_diameter": {
               "type": "number",
               "title": "Custom duct diameter",
+              "description": "Measured diameter of your duct: inside for the outer fit, outside for the inner fit.",
               "default": 80.0,
               "minimum": 20.0,
               "maximum": 200.0,
@@ -605,6 +635,7 @@
             "duct_fit": {
               "type": "string",
               "title": "Duct fit",
+              "description": "Choose whether the duct goes over the adapter or into it. Give the inside diameter of the duct for the outer fit and the outside diameter for the inner fit.",
               "default": "outer",
               "oneOf": [
                 {
@@ -620,6 +651,7 @@
             "clearance": {
               "type": "number",
               "title": "Fit clearance on the diameter",
+              "description": "Total play between adapter and duct, measured on the diameter. Raise it if the duct is too tight.",
               "default": 0.4,
               "minimum": 0.0,
               "maximum": 3.0,
@@ -628,6 +660,7 @@
             "duct_length": {
               "type": "number",
               "title": "Duct sleeve length",
+              "description": "Length of the straight sleeve that holds the duct.",
               "default": 30.0,
               "minimum": 10.0,
               "maximum": 120.0,
@@ -636,6 +669,7 @@
             "transition_length": {
               "type": "number",
               "title": "Transition length (0 = shortest support-free)",
+              "description": "Length of the part between the two shapes. 0 picks the shortest length that prints without supports; otherwise enter at least 5 mm.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 200.0,
@@ -645,6 +679,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls around the air channel.",
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 5.0,
@@ -667,6 +702,7 @@
             "fan_a": {
               "type": "string",
               "title": "First fan",
+              "description": "Frame size of one of the two fans. The larger fan always goes to the bottom of the adapter, whichever order you choose.",
               "default": "120",
               "oneOf": [
                 {
@@ -708,6 +744,7 @@
             "fan_b": {
               "type": "string",
               "title": "Second fan",
+              "description": "Frame size of the other fan.",
               "default": "80",
               "oneOf": [
                 {
@@ -747,6 +784,7 @@
             "mount": {
               "type": "string",
               "title": "Fan screws",
+              "description": "How the fan is fastened. Heat-set inserts need a soldering iron; pilot holes take self-tapping screws directly.",
               "default": "insert",
               "oneOf": [
                 {
@@ -762,6 +800,7 @@
             "transition_length": {
               "type": "number",
               "title": "Transition length (0 = shortest support-free)",
+              "description": "Length of the part between the two shapes. 0 picks the shortest length that prints without supports; otherwise enter at least 5 mm.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 200.0,
@@ -785,6 +824,7 @@
             "fan": {
               "type": "string",
               "title": "Fan size",
+              "description": "The frame size of the fan. It sets the mounting holes and the size of the air opening.",
               "default": "120",
               "oneOf": [
                 {
@@ -826,6 +866,7 @@
             "mount": {
               "type": "string",
               "title": "Fan screws",
+              "description": "How the fan is fastened. Through the hood uses screws from the front; inserts and pilot holes take screws from the fan side.",
               "default": "through",
               "oneOf": [
                 {
@@ -845,6 +886,7 @@
             "countersink": {
               "type": "boolean",
               "title": "Countersink the screw holes",
+              "description": "Sinks the heads of flat-head screws into the surface.",
               "default": true,
               "x-solidcraft-visible-when": {
                 "field": "mount",
@@ -854,6 +896,7 @@
             "depth": {
               "type": "number",
               "title": "Depth",
+              "description": "How far the hood stands out, and how long the slats are in the direction of the air.",
               "default": 15.0,
               "minimum": 6.0,
               "maximum": 60.0,
@@ -863,6 +906,7 @@
             "gap": {
               "type": "number",
               "title": "Gap between slats",
+              "description": "Free space between two slats. A larger gap lets more air through.",
               "default": 8.0,
               "minimum": 3.0,
               "maximum": 25.0,
@@ -871,6 +915,7 @@
             "slat": {
               "type": "number",
               "title": "Slat thickness",
+              "description": "Thickness of one slat. Thicker slats are stiffer but block more air.",
               "default": 1.6,
               "minimum": 1.2,
               "maximum": 5.0,
@@ -879,6 +924,7 @@
             "angle": {
               "type": "number",
               "title": "Slat angle",
+              "description": "How steeply the slats slope. Mount the hood so that they slope down towards the outside and keep rain out.",
               "default": 45.0,
               "minimum": 20.0,
               "maximum": 45.0,
@@ -887,6 +933,7 @@
             "ribs": {
               "type": "string",
               "title": "Ribs across the slats",
+              "description": "Bars across the slats that keep long slats from bending.",
               "default": "1",
               "oneOf": [
                 {
@@ -920,6 +967,7 @@
             "fan": {
               "type": "string",
               "title": "Fan size",
+              "description": "The frame size of the fan. It sets the mounting holes and the size of the air opening.",
               "default": "120",
               "oneOf": [
                 {
@@ -961,6 +1009,7 @@
             "mount": {
               "type": "string",
               "title": "Fan screws",
+              "description": "How the fan is fastened. Automatic takes screws through the plate where a screwdriver can reach them, otherwise heat-set inserts.",
               "default": "auto",
               "oneOf": [
                 {
@@ -984,6 +1033,7 @@
             "plate": {
               "type": "number",
               "title": "Plate thickness",
+              "description": "Thickness of the flat plate that lies against the fan.",
               "default": 4.0,
               "minimum": 2.0,
               "maximum": 15.0,
@@ -992,6 +1042,7 @@
             "slot_width": {
               "type": "number",
               "title": "Air slot width",
+              "description": "Inside width of the opening the air leaves through.",
               "default": 100.0,
               "minimum": 10.0,
               "maximum": 300.0,
@@ -1001,6 +1052,7 @@
             "slot_height": {
               "type": "number",
               "title": "Air slot height",
+              "description": "Inside height of the opening the air leaves through. A lower slot gives a faster, narrower stream.",
               "default": 12.0,
               "minimum": 3.0,
               "maximum": 100.0,
@@ -1009,6 +1061,7 @@
             "lip_length": {
               "type": "number",
               "title": "Straight end",
+              "description": "Length of the straight part at the air slot. It guides the air in one direction.",
               "default": 10.0,
               "minimum": 2.0,
               "maximum": 100.0,
@@ -1017,6 +1070,7 @@
             "transition_length": {
               "type": "number",
               "title": "Transition length (0 = automatic)",
+              "description": "Length of the part between the fan and the air slot. 0 picks a length for you; otherwise enter at least 5 mm.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 200.0,
@@ -1026,6 +1080,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls around the air channel.",
               "default": 2.4,
               "minimum": 1.2,
               "maximum": 5.0,
@@ -1048,6 +1103,7 @@
             "outlet_width": {
               "type": "number",
               "title": "Outlet width (outside)",
+              "description": "Measure the blower outlet on the outside. The adapter slides over it.",
               "default": 20.0,
               "minimum": 5.0,
               "maximum": 200.0,
@@ -1058,6 +1114,7 @@
             "outlet_height": {
               "type": "number",
               "title": "Outlet height (outside)",
+              "description": "Measure the blower outlet on the outside. The adapter slides over it.",
               "default": 15.0,
               "minimum": 5.0,
               "maximum": 200.0,
@@ -1066,6 +1123,7 @@
             "clearance": {
               "type": "number",
               "title": "Clearance at the outlet",
+              "description": "Total play between the blower outlet and the socket, measured on the width and the height. Raise it if the socket is too tight.",
               "default": 0.4,
               "minimum": 0.0,
               "maximum": 3.0,
@@ -1074,6 +1132,7 @@
             "socket_depth": {
               "type": "number",
               "title": "Insertion depth",
+              "description": "How far the blower outlet goes into the adapter.",
               "default": 10.0,
               "minimum": 3.0,
               "maximum": 60.0,
@@ -1082,6 +1141,7 @@
             "end": {
               "type": "string",
               "title": "Other end",
+              "description": "What the other end fits: a round duct, or a flat slot that blows the air out.",
               "default": "round",
               "oneOf": [
                 {
@@ -1098,6 +1158,7 @@
             "duct_diameter": {
               "type": "number",
               "title": "Duct diameter",
+              "description": "Measured diameter of your duct: inside for the outer fit, outside for the inner fit.",
               "default": 40.0,
               "minimum": 10.0,
               "maximum": 200.0,
@@ -1110,6 +1171,7 @@
             "duct_fit": {
               "type": "string",
               "title": "Duct fit",
+              "description": "Choose whether the duct goes over the adapter or into it. Give the inside diameter of the duct for the outer fit and the outside diameter for the inner fit.",
               "default": "outer",
               "oneOf": [
                 {
@@ -1129,6 +1191,7 @@
             "duct_clearance": {
               "type": "number",
               "title": "Clearance at the duct",
+              "description": "Total play between adapter and duct, measured on the diameter. Raise it if the duct is too tight.",
               "default": 0.4,
               "minimum": 0.0,
               "maximum": 3.0,
@@ -1141,6 +1204,7 @@
             "slot_width": {
               "type": "number",
               "title": "Air slot width",
+              "description": "Inside width of the opening the air leaves through.",
               "default": 60.0,
               "minimum": 5.0,
               "maximum": 300.0,
@@ -1153,6 +1217,7 @@
             "slot_height": {
               "type": "number",
               "title": "Air slot height",
+              "description": "Inside height of the opening the air leaves through. A lower slot gives a faster, narrower stream.",
               "default": 5.0,
               "minimum": 2.0,
               "maximum": 100.0,
@@ -1165,6 +1230,7 @@
             "end_length": {
               "type": "number",
               "title": "Straight end",
+              "description": "Length of the straight part at the duct or the slot.",
               "default": 15.0,
               "minimum": 2.0,
               "maximum": 120.0,
@@ -1173,6 +1239,7 @@
             "transition_length": {
               "type": "number",
               "title": "Transition length (0 = automatic)",
+              "description": "Length of the part between the outlet and the other end. 0 picks a length for you; otherwise enter at least 5 mm.",
               "default": 0.0,
               "minimum": 0.0,
               "maximum": 200.0,
@@ -1182,6 +1249,7 @@
             "wall": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls around the air channel.",
               "default": 2.0,
               "minimum": 1.2,
               "maximum": 5.0,
