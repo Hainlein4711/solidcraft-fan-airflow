@@ -18,6 +18,7 @@ mod slot_nozzle;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
+    use craft::plugin::{forms, storage};
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
@@ -84,13 +85,68 @@ mod component {
                 "louvre-hood" => run_louvre(&params),
                 "slot-nozzle" => run_slot_nozzle(&params),
                 "blower-adapter" => run_blower_adapter(&params),
+                "edit-last" => run_edit_last(),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             };
             // A cutout changes a part the user is looking at, so the view stays.
-            if result.is_ok() && entry != "cutout" {
-                let _ = commands::run("view.fit", "{}");
+            if result.is_ok() && entry != "edit-last" {
+                if entry != "cutout" {
+                    let _ = commands::run("view.fit", "{}");
+                }
+                if !is_preview() {
+                    let saved = json!({ "entry": entry, "params": params });
+                    let _ = storage::put_blob(
+                        "last_run.json",
+                        saved.to_string().as_bytes(),
+                        false,
+                        false,
+                    );
+                }
             }
             result.map_err(|e| name_field(&entry, e))
+        }
+    }
+
+    fn is_preview() -> bool {
+        commands::run("plugin.preview", "{}")
+            .ok()
+            .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+            .and_then(|v| v.get("preview")?.as_bool())
+            .unwrap_or(false)
+    }
+
+    fn run_edit_last() -> Result<String, PluginError> {
+        let Ok(bytes) = storage::get_blob(None, "last_run.json", 0, 1_048_576) else {
+            return Err(invalid(
+                "edit-last",
+                "no previous Fan & Airflow part found in this design yet: create a part first",
+            ));
+        };
+        if bytes.is_empty() {
+            return Err(invalid(
+                "edit-last",
+                "no previous Fan & Airflow part found in this design yet: create a part first",
+            ));
+        }
+        let text = String::from_utf8(bytes)
+            .map_err(|e| invalid("edit-last", format!("invalid stored UTF-8: {e}")))?;
+        let saved: Value = serde_json::from_str(&text)
+            .map_err(|e| invalid("edit-last", format!("invalid stored JSON: {e}")))?;
+        let entry = saved
+            .get("entry")
+            .and_then(Value::as_str)
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| invalid("edit-last", "stored run has no entry name"))?;
+        let params = saved.get("params").cloned().unwrap_or_else(|| json!({}));
+        match forms::open(entry, &params.to_string()) {
+            Ok(()) => Ok(json!({"opened": true, "entry": entry, "params": params}).to_string()),
+            Err(_) => Ok(json!({
+                "opened": false,
+                "entry": entry,
+                "params": params,
+                "note": "Run Edit Last Part interactively in SolidCraft to reopen the pre-filled dialog."
+            })
+            .to_string()),
         }
     }
 

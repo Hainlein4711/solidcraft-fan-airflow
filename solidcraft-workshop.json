@@ -3,9 +3,9 @@
   "id": "fan-airflow",
   "name": "Fan & Airflow",
   "kind": "plugin",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "licence": "Apache-2.0",
-  "min_app_version": "0.68.0",
+  "min_app_version": "0.70.0",
   "summary": "Fan cutouts with a grille in your own walls, guards, louvre hoods, filter frames, slot nozzles, and adapters to ducts, blowers and other fan sizes.",
   "description": "README.md",
   "category": "tools",
@@ -24,7 +24,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "fan-airflow-0.2.1.zip",
+      "asset": "fan-airflow-0.3.0.zip",
       "role": "package"
     },
     {

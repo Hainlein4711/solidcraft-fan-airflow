@@ -1,15 +1,21 @@
 {
   "id": "fan-airflow",
   "name": "Fan & Airflow",
-  "version": "0.2.1",
-  "min_host_version": "0.68.0",
+  "version": "0.3.0",
+  "min_host_version": "0.70.0",
   "description": "Parts for 40 to 140 mm fans and blowers: cutouts with a grille in existing walls, guards, louvre hoods, filter frames, slot nozzles, and adapters to ducts, blowers and other fan sizes.",
   "capabilities": [
-    "commands@0.2"
+    "commands@0.2",
+    "storage@0.1",
+    "forms@0.1"
   ],
   "runtime": {
     "module": "fan-airflow.wasm",
-    "limits": { "fuel": 2000000000, "memory_mib": 64, "deadline_ms": 5000 },
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 64,
+      "deadline_ms": 5000
+    },
     "commands": [
       "inspect.measure",
       "solid.box",
@@ -27,7 +33,8 @@
       "inspect.classify_points",
       "solid.hole",
       "sketch.rectangle.two_point",
-      "sketch.line"
+      "sketch.line",
+      "plugin.preview"
     ],
     "ribbon_groups": [
       {
@@ -40,7 +47,8 @@
           "size-adapter",
           "louvre-hood",
           "slot-nozzle",
-          "blower-adapter"
+          "blower-adapter",
+          "edit-last"
         ],
         "icon": "icons/fan-airflow.svg"
       }
@@ -1260,8 +1268,21 @@
           "x-solidcraft-icon": "icons/blower-adapter.svg",
           "x-solidcraft-sections": "collapsible"
         }
+      },
+      {
+        "name": "edit-last",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Part",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-submit-label": "Reopen Last Dialog",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
+        }
       }
-    ]
+    ],
+    "data_format": 1
   },
   "updates": {
     "github": "Hainlein4711/solidcraft-fan-airflow"

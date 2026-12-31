@@ -4,7 +4,7 @@
 
 Printable parts for axial fans from 40 to 140 mm in [SolidCraft](https://solidcraft.io/): fan cutouts in walls you already have, guards, louvre hoods, clamped filter frames, slot nozzles, and adapters to round ducts, to blowers and between two fan sizes. Every new part prints without supports at the default settings. Built as exact native geometry in clean-room Rust/WebAssembly.
 
-**Requires SolidCraft 0.68.0 or newer.** If the install fails, update SolidCraft first.
+**Requires SolidCraft 0.70.0 or newer.** If the install fails, update SolidCraft first.
 
 ## Install
 
