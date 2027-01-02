@@ -85,10 +85,10 @@ impl Request {
         (self.gap / self.angle.to_radians().sin() - 1e-9).ceil()
     }
 
-    /// The slats' cross sections as (y, z), y counted from the fan's axis, cut off in the rim.
-    pub fn slats(&self) -> Vec<Vec<[f64; 2]>> {
+    /// Where each slat starts on the fan side.
+    fn starts(&self) -> Vec<f64> {
         let radius = self.fan.opening() / 2.0;
-        let (width, shift, h) = (self.flat(self.slat), self.shift(), self.depth);
+        let (width, shift) = (self.flat(self.slat), self.shift());
         let pitch = width + self.flat(self.gap);
         // Slat 0 crosses the axis at half height.
         let first = -(width + shift) / 2.0;
@@ -96,7 +96,23 @@ impl Request {
         (-reach..=reach)
             .map(|k| first + k as f64 * pitch)
             .filter(|y| *y < radius - SLIVER && y + shift + width > SLIVER - radius)
-            .map(|y| {
+            .collect()
+    }
+
+    /// The slats as (from, to) across the opening on the fan side, counted from the axis. One that
+    /// only enters the opening higher up lies outside it.
+    pub fn slats_on_the_fan_side(&self) -> Vec<[f64; 2]> {
+        let width = self.flat(self.slat);
+        self.starts().iter().map(|y| [*y, y + width]).filter(|s| s[1] > -self.fan.opening() / 2.0).collect()
+    }
+
+    /// The slats' cross sections as (y, z), y counted from the fan's axis, cut off in the rim.
+    pub fn slats(&self) -> Vec<Vec<[f64; 2]>> {
+        let radius = self.fan.opening() / 2.0;
+        let (width, shift, h) = (self.flat(self.slat), self.shift(), self.depth);
+        self.starts()
+            .iter()
+            .map(|&y| {
                 let slat = vec![[y, 0.0], [y + width, 0.0], [y + width + shift, h], [y + shift, h]];
                 let limit = radius + EMBED;
                 clip(&clip(&slat, limit, 1.0), limit, -1.0)

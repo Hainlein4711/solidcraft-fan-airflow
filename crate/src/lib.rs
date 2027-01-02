@@ -6,6 +6,7 @@ mod cutout;
 mod duct_adapter;
 mod fans;
 mod filter_frame;
+mod flow;
 mod grid;
 mod guard;
 mod host;
@@ -16,16 +17,17 @@ mod slot_nozzle;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
-    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+    wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
 
     use craft::plugin::{forms, storage};
     use craft::plugin::types::{FieldFailure, PluginError};
+    use exports::craft::plugin::dialog_provider;
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
     use crate::{
-        blower_adapter, cutout, duct_adapter, filter_frame, guard, host, louvre, size_adapter, slot_nozzle,
+        blower_adapter, cutout, duct_adapter, filter_frame, flow, guard, host, louvre, size_adapter, slot_nozzle,
     };
 
     /// The host's commands, with a free name for every new named body.
@@ -104,6 +106,12 @@ mod component {
                 }
             }
             result.map_err(|e| name_field(&entry, e))
+        }
+    }
+
+    impl dialog_provider::Guest for Plugin {
+        fn update_fields(entry: String, values: String) -> Result<String, PluginError> {
+            Ok(flow::patches(&entry, &parse(&values)?).to_string())
         }
     }
 

@@ -1,13 +1,14 @@
 {
   "id": "fan-airflow",
   "name": "Fan & Airflow",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "min_host_version": "0.70.0",
   "description": "Parts for 40 to 140 mm fans and blowers: cutouts with a grille in existing walls, guards, louvre hoods, filter frames, slot nozzles, and adapters to ducts, blowers and other fan sizes.",
   "capabilities": [
     "commands@0.2",
     "storage@0.1",
-    "forms@0.1"
+    "forms@0.1",
+    "dialog@0.1"
   ],
   "runtime": {
     "module": "fan-airflow.wasm",
@@ -56,6 +57,7 @@
     "entries": [
       {
         "name": "cutout",
+        "dialog_hook": true,
         "effect": "edit",
         "input_schema": {
           "type": "object",
@@ -275,6 +277,7 @@
       },
       {
         "name": "guard",
+        "dialog_hook": true,
         "effect": "edit",
         "input_schema": {
           "type": "object",
@@ -413,6 +416,7 @@
       },
       {
         "name": "filter-frame",
+        "dialog_hook": true,
         "effect": "edit",
         "input_schema": {
           "type": "object",
@@ -512,6 +516,7 @@
       },
       {
         "name": "duct-adapter",
+        "dialog_hook": true,
         "effect": "edit",
         "input_schema": {
           "type": "object",
@@ -701,6 +706,7 @@
       },
       {
         "name": "size-adapter",
+        "dialog_hook": true,
         "effect": "edit",
         "input_schema": {
           "type": "object",
@@ -823,6 +829,7 @@
       },
       {
         "name": "louvre-hood",
+        "dialog_hook": true,
         "effect": "edit",
         "input_schema": {
           "type": "object",
@@ -966,6 +973,7 @@
       },
       {
         "name": "slot-nozzle",
+        "dialog_hook": true,
         "effect": "edit",
         "input_schema": {
           "type": "object",
@@ -1102,6 +1110,7 @@
       },
       {
         "name": "blower-adapter",
+        "dialog_hook": true,
         "effect": "edit",
         "input_schema": {
           "type": "object",

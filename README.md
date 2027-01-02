@@ -46,6 +46,19 @@ The cutout changes the part you pick. Each new part is placed 10 mm to the right
 
 The hole pattern is the one of the fans in [Reference Parts](https://workshop.solidcraft.io/plugin/hainlein/reference-parts). Some fans differ, so measure yours before a long print. The filter frame, thick-walled duct adapters and slot nozzles have a slightly smaller opening.
 
+### Free area in the dialog
+
+New in 0.4.0. While you set up a part, its dialog shows how much of the opening stays free:
+
+| Tool | Shown |
+|---|---|
+| `guard`, `cutout` | The free area behind rings or slots and its share of the opening. For a honeycomb and a plain cutout, only the opening. |
+| `filter-frame` | The free area of each of the two grids, without the mat. |
+| `louvre-hood` | The free area on the fan side. |
+| `duct-adapter`, `size-adapter`, `slot-nozzle`, `blower-adapter` | The area at both ends and the second as a share of the first. |
+
+The values follow exactly from the part's dimensions. They are areas, not an air flow or a pressure drop, which also depend on your fan.
+
 ### Fan cutout
 
 Pick a point on the outside of a flat wall. The tool measures the wall, checks that the opening and the screw holes fit, and cuts them. It refuses a place where they would meet an edge or another hole, and it says when something stands behind the wall next to the cutout.
